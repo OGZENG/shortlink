@@ -12,7 +12,7 @@ services:
       MYSQL_CHARSET: utf8mb4
       MYSQL_COLLATION: utf8mb4_unicode_ci
     ports:
-      - "3306:3306"
+      - "3307:3306"
     container_name: mysql_ezlink
     volumes:
       # 挂载 migration.sql 到 mysql 容器的初始化脚本中
@@ -45,7 +45,7 @@ services:
       # 配置 zookeeper 管理 kafka 的路径
       - KAFKA_ZOOKEEPER_CONNECT=zookeeper_ezlink:2181/kafka
       # 把kafka的地址端口注册到 zookeeper 上, 服务器部署需要把 localhost 换成服务器的 IP 地址
-      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
+      - KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://host.docker.internal:9092
       # kafka监听地址
       - KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:9092
 

@@ -3,8 +3,7 @@ DATABASE `ezlink`;
 CREATE
 DATABASE `ezlink` CHARSET 'utf8mb4';
 
-USE
-`ezlink`;
+USE `ezlink`;
 
 CREATE TABLE `url_map`
 (
